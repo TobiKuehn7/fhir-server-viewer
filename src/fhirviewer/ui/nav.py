@@ -10,6 +10,13 @@ def goto(**params: object) -> None:
     st.rerun()
 
 
+def goto_view(view: str) -> None:
+    """Open a view whose query-param name is not a Python identifier, e.g. import."""
+    st.query_params.clear()
+    st.query_params[view] = "1"
+    st.rerun()
+
+
 def clear_params() -> None:
     st.query_params.clear()
     st.rerun()

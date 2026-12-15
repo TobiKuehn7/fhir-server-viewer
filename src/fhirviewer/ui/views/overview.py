@@ -10,7 +10,7 @@ from fhirviewer.models import Server
 
 from .. import queries
 from ..format import fmt_age, status_label
-from ..nav import goto
+from ..nav import goto, goto_view
 
 
 def _filtered(views: list[queries.ServerOverview], text: str, statuses: list[str], tags: list[str]):
@@ -46,8 +46,10 @@ def _body() -> None:
 
     if not views:
         st.info(
-            "No servers yet. Use **Add server** in the sidebar to connect your first FHIR endpoint."
+            "No servers yet. Use **Add server** or **Import servers** in the sidebar to add your first FHIR server."
         )
+        if st.button("Import servers", key="overview_import"):
+            goto_view("import")
         return
 
     filters = st.columns([2, 1, 1])

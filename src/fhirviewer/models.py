@@ -17,6 +17,11 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
+from .server_config import (
+    DEFAULT_COUNTS_INTERVAL_S,
+    DEFAULT_METADATA_INTERVAL_S,
+    DEFAULT_STATUS_INTERVAL_S,
+)
 from .timeutil import utcnow
 
 
@@ -34,9 +39,15 @@ class Server(Base):
     enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     auth_mode: Mapped[str] = mapped_column(String(20), nullable=False, default="none")
     auth_encrypted: Mapped[str | None] = mapped_column(Text)
-    status_interval_s: Mapped[int] = mapped_column(Integer, nullable=False, default=120)
-    counts_interval_s: Mapped[int] = mapped_column(Integer, nullable=False, default=600)
-    metadata_interval_s: Mapped[int] = mapped_column(Integer, nullable=False, default=3600)
+    status_interval_s: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=DEFAULT_STATUS_INTERVAL_S
+    )
+    counts_interval_s: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=DEFAULT_COUNTS_INTERVAL_S
+    )
+    metadata_interval_s: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=DEFAULT_METADATA_INTERVAL_S
+    )
     created_by: Mapped[str] = mapped_column(String(200), nullable=False, default="local")
     created_at: Mapped[datetime] = mapped_column(DateTime, nullable=False, default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(

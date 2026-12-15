@@ -1,0 +1,59 @@
+name: fhir-server-viewer
+
+services:
+  migrate:
+    build: .
+    image: fhir-server-viewer:dev
+    command: ["alembic", "upgrade", "head"]
+    env_file: [".env"]
+    environment:
+      FHIRVIEWER_DB: /data/fhirviewer.db
+    volumes:
+      - fhir-data:/data
+    restart: "no"
+
+  worker:
+    image: fhir-server-viewer:dev
+    command: ["python", "-m", "fhirviewer.worker"]
+    env_file: [".env"]
+    environment:
+      FHIRVIEWER_DB: /data/fhirviewer.db
+    volumes:
+      - fhir-data:/data
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  ui:
+    image: fhir-server-viewer:dev
+    command:
+      - python
+      - -m
+      - streamlit
+      - run
+      - src/fhirviewer/ui/app.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      - --server.headless=true
+      - --browser.gatherUsageStats=false
+    env_file: [".env"]
+    environment:
+      FHIRVIEWER_DB: /data/fhirviewer.db
+    volumes:
+      - fhir-data:/data
+    ports:
+      - "8501:8501"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  fhir-data:

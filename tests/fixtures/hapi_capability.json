@@ -1,0 +1,464 @@
+{
+  "resourceType": "CapabilityStatement",
+  "id": "trimmed-hapi",
+  "meta": {
+    "lastUpdated": "2026-12-11T00:00:00Z"
+  },
+  "date": "2026-12-11",
+  "fhirVersion": "4.0.1",
+  "status": "active",
+  "software": {
+    "name": "HAPI FHIR Server",
+    "version": "8.13.10-SNAPSHOT/6bd250944e/2026-09-25"
+  },
+  "format": [
+    "application/fhir+xml",
+    "xml",
+    "application/fhir+json",
+    "json",
+    "application/x-turtle",
+    "ttl",
+    "html/json",
+    "html/xml",
+    "html/turtle"
+  ],
+  "rest": [
+    {
+      "mode": "server",
+      "resource": [
+        {
+          "type": "Condition",
+          "interaction": [
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "update"
+            },
+            {
+              "code": "vread"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "patch"
+            },
+            {
+              "code": "history-type"
+            },
+            {
+              "code": "history-instance"
+            },
+            {
+              "code": "delete"
+            },
+            {
+              "code": "create"
+            }
+          ],
+          "searchParam": [
+            {
+              "name": "_language",
+              "type": "token"
+            },
+            {
+              "name": "onset-info",
+              "type": "string"
+            },
+            {
+              "name": "code",
+              "type": "token"
+            },
+            {
+              "name": "evidence",
+              "type": "token"
+            },
+            {
+              "name": "subject",
+              "type": "reference"
+            }
+          ]
+        },
+        {
+          "type": "DiagnosticReport",
+          "interaction": [
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "update"
+            },
+            {
+              "code": "vread"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "patch"
+            },
+            {
+              "code": "history-type"
+            },
+            {
+              "code": "history-instance"
+            },
+            {
+              "code": "delete"
+            },
+            {
+              "code": "create"
+            }
+          ],
+          "searchParam": [
+            {
+              "name": "date",
+              "type": "date"
+            },
+            {
+              "name": "_language",
+              "type": "token"
+            },
+            {
+              "name": "code",
+              "type": "token"
+            },
+            {
+              "name": "subject",
+              "type": "reference"
+            },
+            {
+              "name": "_lastUpdated",
+              "type": "date"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "interaction": [
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "update"
+            },
+            {
+              "code": "vread"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "patch"
+            },
+            {
+              "code": "history-type"
+            },
+            {
+              "code": "history-instance"
+            },
+            {
+              "code": "delete"
+            },
+            {
+              "code": "create"
+            }
+          ],
+          "searchParam": [
+            {
+              "name": "date",
+              "type": "date"
+            },
+            {
+              "name": "_language",
+              "type": "token"
+            },
+            {
+              "name": "participant-type",
+              "type": "token"
+            },
+            {
+              "name": "subject",
+              "type": "reference"
+            },
+            {
+              "name": "_lastUpdated",
+              "type": "date"
+            }
+          ]
+        },
+        {
+          "type": "MedicationRequest",
+          "interaction": [
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "update"
+            },
+            {
+              "code": "vread"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "patch"
+            },
+            {
+              "code": "history-type"
+            },
+            {
+              "code": "history-instance"
+            },
+            {
+              "code": "delete"
+            },
+            {
+              "code": "create"
+            }
+          ],
+          "searchParam": [
+            {
+              "name": "date",
+              "type": "date"
+            },
+            {
+              "name": "_language",
+              "type": "token"
+            },
+            {
+              "name": "code",
+              "type": "token"
+            },
+            {
+              "name": "authoredon",
+              "type": "date"
+            },
+            {
+              "name": "subject",
+              "type": "reference"
+            }
+          ]
+        },
+        {
+          "type": "Observation",
+          "interaction": [
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "update"
+            },
+            {
+              "code": "vread"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "patch"
+            },
+            {
+              "code": "history-type"
+            },
+            {
+              "code": "history-instance"
+            },
+            {
+              "code": "delete"
+            },
+            {
+              "code": "create"
+            }
+          ],
+          "searchParam": [
+            {
+              "name": "date",
+              "type": "date"
+            },
+            {
+              "name": "_language",
+              "type": "token"
+            },
+            {
+              "name": "combo-data-absent-reason",
+              "type": "token"
+            },
+            {
+              "name": "code",
+              "type": "token"
+            },
+            {
+              "name": "component-data-absent-reason",
+              "type": "token"
+            }
+          ]
+        },
+        {
+          "type": "Organization",
+          "interaction": [
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "update"
+            },
+            {
+              "code": "vread"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "patch"
+            },
+            {
+              "code": "history-type"
+            },
+            {
+              "code": "history-instance"
+            },
+            {
+              "code": "delete"
+            },
+            {
+              "code": "create"
+            }
+          ],
+          "searchParam": [
+            {
+              "name": "_language",
+              "type": "token"
+            },
+            {
+              "name": "identifier",
+              "type": "token"
+            },
+            {
+              "name": "partof",
+              "type": "reference"
+            },
+            {
+              "name": "address",
+              "type": "string"
+            },
+            {
+              "name": "address-state",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "Patient",
+          "interaction": [
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "update"
+            },
+            {
+              "code": "vread"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "patch"
+            },
+            {
+              "code": "history-type"
+            },
+            {
+              "code": "history-instance"
+            },
+            {
+              "code": "delete"
+            },
+            {
+              "code": "create"
+            }
+          ],
+          "searchParam": [
+            {
+              "name": "_language",
+              "type": "token"
+            },
+            {
+              "name": "birthdate",
+              "type": "date"
+            },
+            {
+              "name": "deceased",
+              "type": "token"
+            },
+            {
+              "name": "address-state",
+              "type": "string"
+            },
+            {
+              "name": "gender",
+              "type": "token"
+            }
+          ]
+        },
+        {
+          "type": "Practitioner",
+          "interaction": [
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "update"
+            },
+            {
+              "code": "vread"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "patch"
+            },
+            {
+              "code": "history-type"
+            },
+            {
+              "code": "history-instance"
+            },
+            {
+              "code": "delete"
+            },
+            {
+              "code": "create"
+            }
+          ],
+          "searchParam": [
+            {
+              "name": "_language",
+              "type": "token"
+            },
+            {
+              "name": "address-state",
+              "type": "string"
+            },
+            {
+              "name": "gender",
+              "type": "token"
+            },
+            {
+              "name": "_lastUpdated",
+              "type": "date"
+            },
+            {
+              "name": "address-country",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

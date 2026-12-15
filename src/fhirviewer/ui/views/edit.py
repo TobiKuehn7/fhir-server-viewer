@@ -7,11 +7,29 @@ import streamlit as st
 from fhirviewer.crypto import CryptoError, decrypt_json, encrypt_json
 from fhirviewer.db import SessionLocal, commit_with_retry
 from fhirviewer.models import RefreshRequest, Server
+from fhirviewer.server_config import (
+    AUTH_MODES,
+    DEFAULT_COUNTS_INTERVAL_S,
+    DEFAULT_METADATA_INTERVAL_S,
+    DEFAULT_STATUS_INTERVAL_S,
+    INTERVAL_BOUNDS_MINUTES,
+)
 from fhirviewer.timeutil import utcnow
 
 from ..nav import goto
 
-AUTH_MODES = ["none", "basic", "bearer", "headers"]
+
+_DEFAULTS = {
+    "status_interval_s": DEFAULT_STATUS_INTERVAL_S,
+    "counts_interval_s": DEFAULT_COUNTS_INTERVAL_S,
+    "metadata_interval_s": DEFAULT_METADATA_INTERVAL_S,
+}
+
+
+def _interval_minutes(field_name: str, stored: dict | None) -> int:
+    minutes = (stored or {}).get(field_name, _DEFAULTS[field_name]) // 60
+    low, _ = INTERVAL_BOUNDS_MINUTES[field_name]
+    return max(low, minutes)
 
 
 def _load(server_id: int | None) -> dict | None:
@@ -97,23 +115,26 @@ def render(server_id: int | None = None) -> None:
         )
         enabled = st.checkbox("Enabled", value=(data or {}).get("enabled", True))
         intervals = st.columns(3)
+        status_bounds = INTERVAL_BOUNDS_MINUTES["status_interval_s"]
         status_minutes = intervals[0].number_input(
             "Status interval (min)",
-            min_value=1,
-            max_value=60,
-            value=max(1, (data or {}).get("status_interval_s", 120) // 60),
+            min_value=status_bounds[0],
+            max_value=status_bounds[1],
+            value=_interval_minutes("status_interval_s", data),
         )
+        counts_bounds = INTERVAL_BOUNDS_MINUTES["counts_interval_s"]
         counts_minutes = intervals[1].number_input(
             "Counts interval (min)",
-            min_value=1,
-            max_value=1440,
-            value=max(1, (data or {}).get("counts_interval_s", 600) // 60),
+            min_value=counts_bounds[0],
+            max_value=counts_bounds[1],
+            value=_interval_minutes("counts_interval_s", data),
         )
+        metadata_bounds = INTERVAL_BOUNDS_MINUTES["metadata_interval_s"]
         metadata_minutes = intervals[2].number_input(
             "Metadata interval (min)",
-            min_value=5,
-            max_value=1440,
-            value=max(5, (data or {}).get("metadata_interval_s", 3600) // 60),
+            min_value=metadata_bounds[0],
+            max_value=metadata_bounds[1],
+            value=_interval_minutes("metadata_interval_s", data),
         )
 
         username = password = token = headers_text = ""

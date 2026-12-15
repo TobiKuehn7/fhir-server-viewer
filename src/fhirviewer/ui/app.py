@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import streamlit as st
 
-from fhirviewer.ui.nav import goto
-from fhirviewer.ui.views import detail, edit, overview
+from fhirviewer.ui.nav import goto, goto_view
+from fhirviewer.ui.views import detail, edit, import_servers, overview
 
 st.set_page_config(
     page_title="FHIR Server Viewer",
@@ -14,6 +14,9 @@ st.set_page_config(
 
 st.sidebar.title("FHIR Server Viewer")
 st.sidebar.caption("Metadata, capabilities and resource counts")
+
+if st.sidebar.button("Import servers", key="nav_import"):
+    goto_view("import")
 
 params = st.query_params
 
@@ -44,6 +47,10 @@ elif "add" in params:
     if st.sidebar.button("← Overview", key="nav_back"):
         goto()
     edit.render(None)
+elif "import" in params:
+    if st.sidebar.button("← Overview", key="nav_back"):
+        goto()
+    import_servers.render()
 else:
     if st.sidebar.button("+ Add server", key="nav_add"):
         goto(add=1)

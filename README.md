@@ -20,6 +20,38 @@ Then open <http://localhost:8501>, click **Add server**, and connect e.g.
 Changing `FHIRVIEWER_SECRET_KEY` makes already stored server credentials unreadable; you
 have to re-enter them.
 
+## Importing servers
+
+Use **Import servers** in the sidebar to import one JSON or CSV file, preview the rows, and
+create multiple servers at once. Downloadable templates are available in the import view.
+Nothing is written until you confirm, and existing base URLs are skipped rather than
+overwritten.
+
+JSON uses a `servers` array:
+
+```json
+{"servers": [
+  {
+    "name": "HAPI",
+    "base_url": "https://hapi.fhir.org/baseR4",
+    "tags": ["public"],
+    "auth": {"mode": "basic", "username": "user", "password": "secret"}
+  }
+]}
+```
+
+CSV uses these columns:
+
+`name,base_url,tags,enabled,status_interval_s,counts_interval_s,metadata_interval_s,auth_mode,username,password,token,headers`
+
+- Only `name` and `base_url` are required; blank optional values use the same defaults as the
+  Add server form. Intervals are in seconds and must be whole minutes.
+- `tags` uses `;` between values. `headers` is a JSON object.
+- Supported `auth_mode` values: `none`, `basic`, `bearer`, `headers`.
+- Invalid rows are reported in the preview and skipped; valid rows are imported in one batch.
+- Imported servers use the same credential encryption as manually added servers. Enabled
+  servers get an immediate full refresh; disabled servers wait until they are enabled.
+
 ## What it does
 
 - **Status polls** every 2 minutes by default, using a ~300 byte

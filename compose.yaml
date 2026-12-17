@@ -42,6 +42,7 @@ services:
       FHIRVIEWER_DB: /data/fhirviewer.db
     volumes:
       - fhir-data:/data
+      - ./.streamlit/secrets.toml:/app/.streamlit/secrets.toml:ro
     ports:
       - "8501:8501"
     depends_on:

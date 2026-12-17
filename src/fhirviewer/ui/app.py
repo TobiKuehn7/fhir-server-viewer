@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import streamlit as st
 
+from fhirviewer.ui import auth
 from fhirviewer.ui.nav import goto, goto_view
 from fhirviewer.ui.views import detail, edit, import_servers, overview
 
@@ -12,8 +13,11 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+auth.require_login()
+
 st.sidebar.title("FHIR Server Viewer")
 st.sidebar.caption("Metadata, capabilities and resource counts")
+auth.render_account_controls()
 
 if st.sidebar.button("Import servers", key="nav_import"):
     goto_view("import")

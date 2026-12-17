@@ -10,15 +10,38 @@ Everything runs in Docker. There is no local Python setup.
 
 ```sh
 cp .env.example .env
+cp .streamlit/secrets.toml.example .streamlit/secrets.toml
 # put a long random value into FHIRVIEWER_SECRET_KEY
+# fill in your Keycloak client details in .streamlit/secrets.toml
 docker compose up -d --build
 ```
 
-Then open <http://localhost:8501>, click **Add server**, and connect e.g.
-`https://hapi.fhir.org/baseR4`.
+Then open <http://localhost:8501>, sign in with Keycloak, click **Add server**, and connect
+e.g. `https://hapi.fhir.org/baseR4`.
 
 Changing `FHIRVIEWER_SECRET_KEY` makes already stored server credentials unreadable; you
 have to re-enter them.
+
+## Keycloak login
+
+The UI is protected by Keycloak using Streamlit's built-in OpenID Connect login. The app
+fails closed: if the `[auth]` section is missing or incomplete, it shows a setup error
+instead of server data.
+
+1. In Keycloak, create a confidential OpenID Connect client for the UI:
+   - Valid redirect URI: `http://localhost:8501/oauth2callback` (or your deployed
+     `<app-url>/oauth2callback`).
+   - Client authentication: on. Standard flow: enabled.
+2. Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and fill in the
+   client ID, client secret, redirect URI, metadata URL
+   (`https://<keycloak-host>/realms/<realm>/.well-known/openid-configuration`), and a
+   strong random `cookie_secret`, for example from
+   `python -c "import secrets; print(secrets.token_urlsafe(48))"`.
+3. Restart the UI after changing `.streamlit/secrets.toml`. The `ui` container mounts that
+   file read-only at `/app/.streamlit/secrets.toml`.
+
+Any user who can authenticate through the configured Keycloak client gets full access.
+Logout uses Keycloak's end-session endpoint when the realm metadata advertises one.
 
 ## Importing servers
 
@@ -64,8 +87,8 @@ CSV uses these columns:
   backoff on 429/5xx. Per-type status is `ok`, `partial`, `unsupported`, `timeout` or
   `error`, so unsupported counts are visible instead of silently zero.
 - **Trends** from raw counts (7 days), hourly rollups (90 days) and daily rollups (kept).
-- Auth modes: none, Basic, Bearer, custom headers. Client credentials and app login
-  (Keycloak via `st.login`) are planned, not built.
+- Auth modes: none, Basic, Bearer, custom headers. Client credentials are planned, not
+  built. The viewer itself requires Keycloak login.
 
 ## Architecture
 
@@ -112,7 +135,8 @@ make down
 
 ## Limitations in v1
 
-- No app login yet; bind it to localhost/LAN or put a reverse proxy in front.
+- Requires a configured Keycloak client; there is no local user database and no
+  role-based authorization yet.
 - No cross-server comparison view and no alerting.
 - No client-credentials / SMART backend services.
 - Counts are exact only when the server returns `Bundle.total` for `_summary=count`.
